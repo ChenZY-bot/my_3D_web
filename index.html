@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>企业官方3D沉浸式网页</title>
+</head>
+<body>
+    <!-- 第一层：3D WebGL 画布 (垫底) -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- 第二层：HTML 交互界面 (浮层) -->
+    <div id="ui-layer">
+        
+        <nav>
+            <div class="logo">Company LOGO</div>
+            <div class="nav-links"></div>
+        </nav>
+        
+        <section class="hero-section">
+            <h1>探索未来科技</h1>
+            <p>向下滑动，了解最新企业大事件 (滑动滚轮体验双层视觉)</p>
+        </section>
+        
+        <section class="content-section">
+            <!-- 留空，完全透明，给 3D 卡片展示的空间 -->
+        </section>
+
+        <!-- 关键：页脚必须放在 ui-layer 里面，随着网页一起滚动 -->
+        <footer id="site-footer"></footer>
+        
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

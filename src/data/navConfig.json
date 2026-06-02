@@ -1,0 +1,7 @@
+[
+  { "id": "about", "label": "关于我们", "link": "#about" },
+  { "id": "esg", "label": "社会责任", "link": "#esg" },
+  { "id": "investor", "label": "投资者关系", "link": "#investor" },
+  { "id": "media", "label": "新闻及媒体资源", "link": "#media" },
+  { "id": "join", "label": "加入我们", "link": "#join" }
+]

@@ -1,0 +1,108 @@
+/* 清除浏览器默认边距 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    overflow-x: hidden;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: #000;
+}
+
+/* 3D WebGL 底层 */
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0; /* 核心：层级为 0，垫底 */
+}
+
+/* HTML DOM 顶层 */
+#ui-layer {
+    position: relative;
+    z-index: 10; /* 核心：层级高于 0，盖在上面 */
+    color: white;
+    pointer-events: none; /* 让鼠标穿过界面，到达3D卡片 */
+}
+
+/* 导航栏样式 */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 20;
+    pointer-events: auto; /* 让鼠标能够点击导航栏 */
+}
+
+.logo { font-size: 24px; font-weight: bold; }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: white; text-decoration: none; font-size: 14px; opacity: 0.8; transition: 0.3s; }
+.nav-links a:hover { opacity: 1; }
+
+/* 首屏区域 */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+.hero-section h1 { font-size: 4rem; margin-bottom: 20px; }
+
+/* 内容区域 (撑开高度用于滚动) */
+.content-section {
+    height: 150vh;
+    background: transparent;
+    padding: 100px 50px;
+}
+
+
+/*  新增：底部页脚样式 */
+#site-footer {
+    /* 使用 Grid 网格布局，自动分配列宽 */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 40px;
+    padding: 80px 10%;
+    
+    /* 深色磨砂玻璃质感背景，与 3D 舞台完美融合 */
+    background: rgba(10, 15, 25, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* 关键：允许鼠标点击链接 */
+    pointer-events: auto; 
+    
+    /* 确保页脚足够高，让网页能继续往下滚一段距离 */
+    min-height: 40vh; 
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* 每一列内部文字的上下间距 */
+}
+
+.footer-column h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.footer-column a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #00ffcc; /* 鼠标悬停变青色，呼应 3D 卡片 */
+}
